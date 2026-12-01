@@ -353,11 +353,17 @@ int checkForCoexistingSolids(  /* returns a MODE flag for success or failure */
             for (i=0; i<nlc; i++) dummyComp[i] = silminState->liquidComp[0][i];
             acceptable = TRUE;
             for (i=0; i<na; i++) for (j=0; j<nlc; j++) dummyComp[j] -= (solids[Index+1+i].solToLiq)[j]*mVec[np][i]*inmass;
-	    acceptable = testLiq(SIXTH, t, p, 0, 0, NULL, NULL, NULL, dummyComp);
+	          acceptable = testLiq(SIXTH, t, p, 0, 0, NULL, NULL, NULL, dummyComp);
             if (acceptable == FALSE) inmass *= 0.5;
             free(dummyComp);
           }
         }
+
+#ifdef BATCH_VERSION
+        /* Apply the same threshold as for adding a new phase */
+        if (inmass > 10.0*DBL_EPSILON) {
+#endif
+
         (silminState->nSolidCoexist)[Index]++;
         (silminState->solidComp)[Index][ns] = inmass;
         if (!hasLiquid) (silminState->solidComp)[Index][ns-1] -= inmass;
@@ -371,6 +377,10 @@ int checkForCoexistingSolids(  /* returns a MODE flag for success or failure */
             silminState->liquidComp[0][i]*(liquid[i].liqToOx)[j]*bulkSystem[j].mw;
         }
         result = SUCCESS;
+
+#ifdef BATCH_VERSION
+      }
+#endif
       }
 
     } /* loop on ns (number of coexisting solids             */

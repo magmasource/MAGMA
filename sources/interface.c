@@ -397,7 +397,11 @@ static int batchInputDataFromFile(char *fileName)
     sum = 0.0;
     for (i=0; i<nc; i++) oxideWt[i] = 0.0;
 
-    for (i=0, np=0; i<npc; i++) if (solids[i].type == PHASE) { (silminState->incSolids)[np] = TRUE; np++; }
+    for (i=0, np=0; i<npc; i++) if (solids[i].type == PHASE) { 
+        if (solids[i].inStdSet) (silminState->incSolids)[np] = TRUE;
+        else (silminState->incSolids)[np] = FALSE;
+        np++; 
+    }
     (silminState->incSolids)[npc] = TRUE;
 
     silminState->nLiquidCoexist  = 1;
@@ -783,8 +787,11 @@ static int batchInputDataFromXmlFile(char *fileName) {
                                         }
 
                                         if (silminState == NULL) silminState = allocSilminStatePointer();
-                                        for (i=0, np=0; i<npc; i++) if (solids[i].type == PHASE) { (silminState->incSolids)[np] = TRUE; np++; }
-                                        (silminState->incSolids)[npc] = TRUE;
+                                        for (i=0, np=0; i<npc; i++) if (solids[i].type == PHASE) { 
+                                            if (solids[i].inStdSet) (silminState->incSolids)[np] = TRUE;
+                                            else (silminState->incSolids)[np] = FALSE;
+                                            np++; 
+                                        }
                                         silminState->nLiquidCoexist  = 1;
                                         silminState->fo2Path  = FO2_NONE;
                                         silminState->T = 0.0;

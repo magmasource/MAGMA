@@ -724,6 +724,7 @@ int silmin(int calc_index)
                                     curStage = 0;
                                     curStep = 0;
                                     hasSupersaturation = 0;
+                                    free(dummyComp);
                                     return TRUE;
                                 }
 #endif
