@@ -1280,7 +1280,7 @@ Solids xMeltsSolids[] = {
             EOS_BERMAN, {{-0.860e-6, 2.149e-12, 23.118e-6, 25.785e-10}}
         }
     },
-    {"aegirine", PHASE, "NaFeSi2O6", DO_NOT_INCLUDE_IN_CALIBRATION, INCLUDE_IN_STD_SET, NULL, NULL,
+    {"aegirine", PHASE, "NaFeSi2O6", DO_NOT_INCLUDE_IN_CALIBRATION, DO_NOT_INCLUDE_IN_STD_SET, NULL, NULL,
         0.0, 0.0,
         {                /* ThermoRef structure                                   */
             -2576800.0,      /* H ref (J)		       Sack & Ghiorso (1994) */
@@ -2796,7 +2796,7 @@ Solids meltsSolids[] = {
             EOS_BERMAN, {{-0.860e-6, 2.149e-12, 23.118e-6, 25.785e-10}}
         }
     },
-    {"aegirine", PHASE, "NaFeSi2O6", DO_NOT_INCLUDE_IN_CALIBRATION, INCLUDE_IN_STD_SET, NULL, NULL,
+    {"aegirine", PHASE, "NaFeSi2O6", DO_NOT_INCLUDE_IN_CALIBRATION, DO_NOT_INCLUDE_IN_STD_SET, NULL, NULL,
         0.0, 0.0,
         {                /* ThermoRef structure                                   */
             -2576800.0,      /* H ref (J)		       Sack & Ghiorso (1994) */
@@ -4155,7 +4155,7 @@ Solids meltsFluidSolids[] = {
             EOS_BERMAN, {{-0.860e-6, 2.149e-12, 23.118e-6, 25.785e-10}}
         }
     },
-    {"aegirine", PHASE, "NaFeSi2O6", DO_NOT_INCLUDE_IN_CALIBRATION, INCLUDE_IN_STD_SET, NULL, NULL,
+    {"aegirine", PHASE, "NaFeSi2O6", DO_NOT_INCLUDE_IN_CALIBRATION, DO_NOT_INCLUDE_IN_STD_SET, NULL, NULL,
         0.0, 0.0,
         {                /* ThermoRef structure                                   */
             -2576800.0,      /* H ref (J)		       Sack & Ghiorso (1994) */
@@ -5629,7 +5629,7 @@ Solids pMeltsSolids[] = {
             EOS_BERMAN, {{-0.860e-6, 2.149e-12, 23.118e-6, 25.785e-10}}
         }
     },
-    {"aegirine", PHASE, "NaFeSi2O6", DO_NOT_INCLUDE_IN_CALIBRATION, INCLUDE_IN_STD_SET, NULL, NULL,
+    {"aegirine", PHASE, "NaFeSi2O6", DO_NOT_INCLUDE_IN_CALIBRATION, DO_NOT_INCLUDE_IN_STD_SET, NULL, NULL,
         0.0, 0.0,
         {                /* ThermoRef structure                                   */
             -2576800.0,      /* H ref (J)		       Sack & Ghiorso (1994) */
